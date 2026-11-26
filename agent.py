@@ -12,7 +12,13 @@ def build_agent():
     return Agent(
         model=Groq(id="openai/gpt-oss-120b"),
         markdown = True,
-        tools = [YFinanceTools,DuckDuckGoTools()],
+        tools=[
+            YFinanceTools(
+                enable_stock_price=True,
+                enable_analyst_recommendations=True,
+            ),
+            DuckDuckGoTools(),
+        ],
         description="You are an investment analyst that researches stock prices, analyst recommendations, and stock fundamentals.",
         instructions = "Format your response using markdown and use tables to display data where possible.",
         add_datetime_to_context=True
