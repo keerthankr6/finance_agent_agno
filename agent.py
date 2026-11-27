@@ -20,10 +20,11 @@ def build_agent():
             DuckDuckGoTools(),
         ],
         description="You are an investment analyst that researches stock prices, analyst recommendations, and stock fundamentals.",
-        instructions = "Format your response using markdown and use tables to display data where possible.",
-        add_datetime_to_context=True
+        instructions = "use given tools whenever possible.Format your response using markdown and use tables to display data where possible.",
+        add_datetime_to_context=True,
+        debug_mode = True
 
     )
 groq_agent = build_agent()
 
-groq_agent.print_response("Share the NVDA stock price and analyst recommendations")
+groq_agent.print_response("Share the microsoft stock price in INRand analyst recommendations with link to explore more")
